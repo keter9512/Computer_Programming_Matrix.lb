@@ -1,11 +1,11 @@
-#include "matrixOp.h"
+#include "matrix.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-float* MtrixTranspose(float* matrix, int rows, int cols)
+float* MtrixAddition(float* matrixA, float* matrixB, int rows, int cols)
 {
-    float* transposedMatrix = (float*)malloc(sizeof(float) * rows * cols);
-    if (transposedMatrix == NULL)
+    float* addedMatrix = (float*)malloc(sizeof(float) * rows * cols);
+    if (addedMatrix == NULL)
     {
         return NULL; // Memory allocation failed
     }
@@ -14,45 +14,56 @@ float* MtrixTranspose(float* matrix, int rows, int cols)
     {
         for (int j = 0; j < cols; j++)
         {
-            transposedMatrix[j * rows + i] = matrix[i * cols + j];
+            addedMatrix[i * cols + j] = matrixA[i * cols + j] + matrixB[i * cols + j];
         }
     }
 
-    return transposedMatrix;
+    return addedMatrix;
 }
 int main()
 {
     int rows = 2;
     int cols = 3;
-    float matrix[6] = {1, 2, 3, 4, 5, 6};
+    float matrixA[6] = {1, 2, 3, 4, 5, 6};
+    float matrixB[6] = {6, 5, 4, 3, 2, 1};
 
-    float* transposedMatrix = MtrixTranspose(matrix, rows, cols);
-    if (transposedMatrix == NULL)
+    float* addedMatrix = MtrixAddition(matrixA, matrixB, rows, cols);
+    if (addedMatrix == NULL)
     {
         printf("Memory allocation failed\n");
         return 1;
     }
 
-    printf("Original Matrix:\n");
+    printf("Original Matrix A:\n");
     for (int i = 0; i < rows; i++)
     {
         for (int j = 0; j < cols; j++)
         {
-            printf("%.2f ", matrix[i * cols + j]);
+            printf("%.2f ", matrixA[i * cols + j]);
         }
         printf("\n");
     }
 
-    printf("\nTransposed Matrix:\n");
-    for (int i = 0; i < cols; i++)
+    printf("\nOriginal Matrix B:\n");
+    for (int i = 0; i < rows; i++)
     {
-        for (int j = 0; j < rows; j++)
+        for (int j = 0; j < cols; j++)
         {
-            printf("%.2f ", transposedMatrix[i * rows + j]);
+            printf("%.2f ", matrixB[i * cols + j]);
         }
         printf("\n");
     }
 
-    free(transposedMatrix);
+    printf("\nAdded Matrix:\n");
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < cols; j++)
+        {
+            printf("%.2f ", addedMatrix[i * cols + j]);
+        }
+        printf("\n");
+    }
+
+    free(addedMatrix);
     return 0;
 }
