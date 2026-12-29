@@ -39,3 +39,25 @@ float* matrixAdd(float* matrixA, float* matrixB, int rows, int cols)
 
     return addedMatrix;
 }
+
+float* elementWiseMutiply(float* A, float* B, int rows, int cols)
+{
+    if (A == NULL || B == NULL || rows <= 0 || cols <= 0)
+    {
+        return NULL;
+    }
+
+    float* result = (float*)malloc(sizeof(float) * rows * cols);
+    if (result == NULL)
+    {
+        return NULL; // Memory allocation failed
+    }
+
+    int size = rows * cols;
+    for (int i = 0; i < size; i++)
+    {
+        result[i] = A[i] * B[i];
+    }
+
+    return result;
+}
