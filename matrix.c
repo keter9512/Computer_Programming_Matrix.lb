@@ -20,3 +20,22 @@ float* transpose(float* matrix, int rows, int cols)
 
     return transposedMatrix;
 }
+
+float* matrixAdd(float* matrixA, float* matrixB, int rows, int cols)
+{
+    float* addedMatrix = (float*)malloc(sizeof(float) * rows * cols);
+    if (addedMatrix == NULL)
+    {
+        return NULL; // Memory allocation failed
+    }
+
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < cols; j++)
+        {
+            addedMatrix[i * cols + j] = matrixA[i * cols + j] + matrixB[i * cols + j];
+        }
+    }
+
+    return addedMatrix;
+}
