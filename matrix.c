@@ -20,4 +20,3 @@ float* transpose(float* matrix, int rows, int cols)
 
     return transposedMatrix;
 }
-
