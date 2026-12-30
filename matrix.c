@@ -44,11 +44,15 @@ float* matrixAdd(float* matrixA, float* matrixB, int rows, int cols)
 float* elementWiseMutiply(float* A, float* B, int rows, int cols)
 {
     if (A == NULL || B == NULL || rows <= 0 || cols <= 0)
+float* matrixMutiply3x3(float* A, float* B)
+{
+    if (A == NULL || B == NULL)
     {
         return NULL;
     }
 
     float* result = (float*)malloc(sizeof(float) * rows * cols);
+    float* result = (float*)malloc(sizeof(float) * 9);
     if (result == NULL)
     {
         return NULL; // Memory allocation failed
@@ -235,6 +239,16 @@ static float* multiplyMatrix(const float* A, const float* B, int aRows, int aCol
                 sum += A[i * aCols + k] * B[k * bCols + j];
             }
             result[i * bCols + j] = sum;
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < 3; j++)
+        {
+            float sum = 0.0f;
+            for (int k = 0; k < 3; k++)
+            {
+                sum += A[i * 3 + k] * B[k * 3 + j];
+            }
+            result[i * 3 + j] = sum;
         }
     }
 
