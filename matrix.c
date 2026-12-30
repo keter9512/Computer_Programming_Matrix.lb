@@ -44,6 +44,25 @@ float* matrixAdd(float* matrixA, float* matrixB, int rows, int cols)
 float* elementWiseMutiply(float* A, float* B, int rows, int cols)
 {
     if (A == NULL || B == NULL || rows <= 0 || cols <= 0)
+    {
+        return NULL;
+    }
+
+    float* result = (float*)malloc(sizeof(float) * rows * cols);
+    if (result == NULL)
+    {
+        return NULL;
+    }
+
+    int size = rows * cols;
+    for (int i = 0; i < size; i++)
+    {
+        result[i] = A[i] * B[i];
+    }
+
+    return result;
+}
+
 float* matrixMutiply3x3(float* A, float* B)
 {
     if (A == NULL || B == NULL)
@@ -51,17 +70,23 @@ float* matrixMutiply3x3(float* A, float* B)
         return NULL;
     }
 
-    float* result = (float*)malloc(sizeof(float) * rows * cols);
     float* result = (float*)malloc(sizeof(float) * 9);
     if (result == NULL)
     {
         return NULL; // Memory allocation failed
     }
 
-    int size = rows * cols;
-    for (int i = 0; i < size; i++)
+    for (int i = 0; i < 3; i++)
     {
-        result[i] = A[i] * B[i];
+        for (int j = 0; j < 3; j++)
+        {
+            float sum = 0.0f;
+            for (int k = 0; k < 3; k++)
+            {
+                sum += A[i * 3 + k] * B[k * 3 + j];
+            }
+            result[i * 3 + j] = sum;
+        }
     }
 
     return result;
@@ -224,8 +249,9 @@ static float* computeInverse(const float* A, int n)
 static float* multiplyMatrix(const float* A, const float* B, int aRows, int aCols, int bCols)
 {
     float* result = (float*)malloc(sizeof(float) * aRows * bCols);
-    if (result == NULL)
+    if (A == NULL || B == NULL || aRows <= 0 || aCols <= 0 || bCols <= 0 || result == NULL)
     {
+        free(result);
         return NULL;
     }
 
@@ -239,16 +265,6 @@ static float* multiplyMatrix(const float* A, const float* B, int aRows, int aCol
                 sum += A[i * aCols + k] * B[k * bCols + j];
             }
             result[i * bCols + j] = sum;
-    for (int i = 0; i < 3; i++)
-    {
-        for (int j = 0; j < 3; j++)
-        {
-            float sum = 0.0f;
-            for (int k = 0; k < 3; k++)
-            {
-                sum += A[i * 3 + k] * B[k * 3 + j];
-            }
-            result[i * 3 + j] = sum;
         }
     }
 
